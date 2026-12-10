@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Work Book</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --danger: #dc2626;
+      --warn-bg: #fef3c7;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 16px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    header h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    header p {
+      font-size: 0.85rem;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 14px auto;
+      padding: 0 14px;
+    }
+
+    .banner {
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .banner.warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .banner.ok {
+      background: var(--success-bg);
+      border: 1px solid #86efac;
+      color: var(--success-text);
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+    }
+
+    .card h2 {
+      font-size: 1rem;
+      margin-bottom: 12px;
+      color: var(--primary-dark);
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #fff;
+    }
+
+    textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      flex: 1;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: var(--danger);
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    .btn-edit {
+      background: #dbeafe;
+      color: var(--primary-dark);
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    .entry {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+    }
+
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .entry-date {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+    }
+
+    .entry-tag {
+      font-size: 0.78rem;
+      background: #e0e7ff;
+      color: #3730a3;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .entry-notes {
+      font-size: 0.92rem;
+      line-height: 1.45;
+      white-space: pre-line;
+      margin-bottom: 8px;
+    }
+
+    .entry-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 20px 10px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 520px) {
+      .row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Daily Work Book</h1>
+    <p id="todayDisplay"></p>
+  </header>
+
+  <div class="container">
+    <div id="reminderBanner" class="banner warn">
+      <span id="reminderText">ഇന്നത്തെ വർക്ക് എൻട്രി ഇതുവരെ ചേർത്തിട്ടില്ല!</span>
+      <button type="button" class="btn-secondary" onclick="triggerTestReminder()">Remind</button>
+    </div>
+
+    <div class="card">
+      <h2 id="formTitle">പുതിയ എൻട്രി ചേർക്കുക</h2>
+      <form id="workForm">
+        <input type="hidden" id="editId" />
+        <div class="row">
+          <div class="form-group">
+            <label for="workDate">തീയതി (Date)</label>
+            <input type="date" id="workDate" required />
+          </div>
+          <div class="form-group">
+            <label for="workStatus">സ്റ്റാറ്റസ് (Status)</label>
+            <select id="workStatus">
+              <option value="Completed">Completed</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Pending">Pending</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="workTitle">പ്രധാന ജോലി / വിഷയം</label>
+          <input type="text" id="workTitle" placeholder="ഉദാഹരണത്തിന്: Delivery / Client / Shop work" required />
+        </div>
+
+        <div class="form-group">
+          <label for="workNotes">വിശദാംശങ്ങൾ (Notes)</label>
+          <textarea id="workNotes" placeholder="ഇന്ന് ചെയ്ത കാര്യങ്ങൾ ഇവിടെ കുറിക്കുക..."></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn-primary" id="saveBtn">സേവ് ചെയ്യുക</button>
+          <button type="button" class="btn-secondary" id="cancelEditBtn" style="display:none;" onclick="resetForm()">റദ്ദാക്കുക</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>സേവ് ചെയ്ത എൻട്രികൾ</h2>
+      <div class="form-group">
+        <input type="search" id="searchInput" placeholder="തീയതി, വിഷയം അല്ലെങ്കിൽ വിവരങ്ങൾ തിരയുക..." oninput="renderEntries()" />
+      </div>
+      <div id="entriesList"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "daily_work_book_entries_v1";
+
+    function getTodayISO() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset() * 60000;
+      return new Date(now - offset).toISOString().slice(0, 10);
+    }
+
+    function loadEntries() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveEntries(entries) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+    }
+
+    function updateReminderStatus(entries) {
+      const today = getTodayISO();
+      const hasToday = entries.some((item) => item.date === today);
+      const banner = document.getElementById("reminderBanner");
+      const text = document.getElementById("reminderText");
+
+      if (hasToday) {
+        banner.className = "banner ok";
+        text.textContent = "ഇന്നത്തെ (" + today + ") വർക്ക് എൻട്രി സേവ് ചെയ്തിട്ടുണ്ട്.";
+      } else {
+        banner.className = "banner warn";
+        text.textContent = "ഇന്നത്തെ (" + today + ") വർക്ക് എൻട്രി ഇതുവരെ ചേർത്തിട്ടില്ല!";
+      }
+    }
+
+    async function scheduleCapacitorNotification(title, body) {
+      try {
+        const capPlugins = window.Capacitor && window.Capacitor.Plugins;
+        if (capPlugins && capPlugins.LocalNotifications) {
+          await capPlugins.LocalNotifications.requestPermissions();
+          await capPlugins.LocalNotifications.schedule({
+            notifications: [
+              {
+                title: title,
+                body: body,
+                id: Math.floor(Date.now() % 100000),
+                schedule: { at: new Date(Date.now() + 1000) }
+              }
+            ]
+          });
+        } else if ("Notification" in window && Notification.permission === "granted") {
+          new Notification(title, { body: body });
+        }
+      } catch (err) {
+        console.log("Notification info:", err);
+      }
+    }
+
+    function triggerTestReminder() {
+      const today = getTodayISO();
+      scheduleCapacitorNotification(
+        "Daily Work Book Reminder",
+        "ഇന്നത്തെ (" + today + ") ജോലി വിവരങ്ങൾ ചേർക്കാൻ മറക്കരുത്!"
+      );
+      alert("ഇന്നത്തെ (" + today + ") വർക്ക് ബുക്ക് എൻട്രി പരിശോധിക്കുക / ചേർക്കുക.");
+    }
+
+    function resetForm() {
+      document.getElementById("editId").value = "";
+      document.getElementById("workDate").value = getTodayISO();
+      document.getElementById("workStatus").value = "Completed";
+      document.getElementById("workTitle").value = "";
+      document.getElementById("workNotes").value = "";
+      document.getElementById("formTitle").textContent = "പുതിയ എൻട്രി ചേർക്കുക";
+      document.getElementById("saveBtn").textContent = "സേവ് ചെയ്യുക";
+      document.getElementById("cancelEditBtn").style.display = "none";
+    }
+
+    function editEntry(id) {
+      const entries = loadEntries();
+      const target = entries.find((e) => e.id === id);
+      if (!target) return;
+
+      document.getElementById("editId").value = target.id;
+      document.getElementById("workDate").value = target.date;
+      document.getElementById("workStatus").value = target.status || "Completed";
+      document.getElementById("workTitle").value = target.title;
+      document.getElementById("workNotes").value = target.notes || "";
+      document.getElementById("formTitle").textContent = "എൻട്രി എഡിറ്റ് ചെയ്യുക";
+      document.getElementById("saveBtn").textContent = "അപ്‌ഡേറ്റ് ചെയ്യുക";
+      document.getElementById("cancelEditBtn").style.display = "inline-block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function deleteEntry(id) {
+      if (!confirm("ഈ എൻട്രി ഡിലീറ്റ് ചെയ്യണോ?")) return;
+      const entries = loadEntries().filter((e) => e.id !== id);
+      saveEntries(entries);
+      renderEntries();
+    }
+
+    function renderEntries() {
+      const entries = loadEntries().sort((a, b) => b.date.localeCompare(a.date));
+      const query = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+      const listEl = document.getElementById("entriesList");
+
+      updateReminderStatus(entries);
+
+      const filtered = entries.filter((item) => {
+        if (!query) return true;
+        return (
+          (item.date && item.date.toLowerCase().includes(query)) ||
+          (item.title && item.title.toLowerCase().includes(query)) ||
+          (item.notes && item.notes.toLowerCase().includes(query)) ||
+          (item.status && item.status.toLowerCase().includes(query))
+        );
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="empty">എൻട്രികൾ ഒന്നും കണ്ടെത്തിയില്ല.</div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map(
+          (item) => `
+          <div class="entry">
+            <div class="entry-top">
+              <span class="entry-date">${item.date} — ${escapeHtml(item.title)}</span>
+              <span class="entry-tag">${escapeHtml(item.status || "Completed")}</span>
+            </div>
+            ${item.notes ? `<div class="entry-notes">${escapeHtml(item.notes)}</div>` : ""}
+            <div class="entry-actions">
+              <button type="button" class="btn-edit" onclick="editEntry('${item.id}')">Edit</button>
+              <button type="button" class="btn-danger" onclick="deleteEntry('${item.id}')">Delete</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    document.getElementById("workForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const editId = document.getElementById("editId").value;
+      const date = document.getElementById("workDate").value;
+      const status = document.getElementById("workStatus").value;
+      const title = document.getElementById("workTitle").value.trim();
+      const notes = document.getElementById("workNotes").value.trim();
+
+      if (!date || !title) return;
+
+      const entries = loadEntries();
+
+      if (editId) {
+        const idx = entries.findIndex((item) => item.id === editId);
+        if (idx !== -1) {
+          entries[idx] = { ...entries[idx], date, status, title, notes };
+        }
+      } else {
+        entries.push({
+          id: String(Date.now()),
+          date,
+          status,
+          title,
+          notes
+        });
+      }
+
+      saveEntries(entries);
+      resetForm();
+      renderEntries();
+    });
+
+    document.getElementById("todayDisplay").textContent = "ഇന്നത്തെ തീയതി: " + getTodayISO();
+    document.getElementById("workDate").value = getTodayISO();
+    renderEntries();
+  </script>
+</body>
+</html>
+
+

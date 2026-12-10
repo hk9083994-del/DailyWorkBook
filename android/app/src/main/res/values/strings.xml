@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Daily Work Book</string>
+    <string name="title_activity_main">Daily Work Book</string>
+    <string name="package_name">com.hanan.dailyworkbook</string>
+    <string name="custom_url_scheme">com.hanan.dailyworkbook</string>
+</resources>
